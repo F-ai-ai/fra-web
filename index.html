@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn - Master Programming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4bb543;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f5f7ff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features */
+        .features {
+            background-color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            background-color: rgba(67, 97, 238, 0.1);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* Courses Page */
+        .courses-hero {
+            background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .courses-hero h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .courses-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-image {
+            height: 200px;
+            background-color: #f0f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: rgba(76, 201, 240, 0.1);
+            color: var(--accent);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .course-level.beginner {
+            background-color: rgba(75, 181, 67, 0.1);
+            color: var(--success);
+        }
+
+        .course-level.intermediate {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .course-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Practice Page */
+        .practice-hero {
+            background: linear-gradient(135deg, #7209b7 0%, #3a0ca3 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .practice-hero h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .practice-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .challenges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .challenge-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .challenge-header {
+            padding: 20px;
+            background-color: var(--light);
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .challenge-difficulty {
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background-color: rgba(75, 181, 67, 0.1);
+            color: var(--success);
+        }
+
+        .difficulty-medium {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .difficulty-hard {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+
+        .challenge-content {
+            padding: 25px;
+        }
+
+        .challenge-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background-color: #f0f2ff;
+            color: var(--primary);
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .code-editor {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        .editor-header {
+            background-color: #2d2d2d;
+            padding: 15px 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-content {
+            padding: 20px;
+        }
+
+        textarea.code-input {
+            width: 100%;
+            height: 300px;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+        }
+
+        .footer-links h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .courses-grid,
+            .challenges-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" data-page="home">
+                <i class="fas fa-code"></i>
+                CodeLearn
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="home">Home</a></li>
+                <li><a href="#" data-page="courses">Courses</a></li>
+                <li><a href="#" data-page="practice">Practice</a></li>
+                <li><a href="#" class="btn">Sign In</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Learn to Code from Zero to Hero</h1>
+                        <p>Master in-demand programming skills with our interactive courses and coding challenges. Designed for beginners and advanced learners alike.</p>
+                        <a href="#" class="btn" data-page="courses">Start Learning</a>
+                        <a href="#" class="btn btn-outline" data-page="practice">Try Challenges</a>
+                    </div>
+                    <div class="hero-image">
+                        <div style="font-size: 10rem; color: rgba(255, 255, 255, 0.8);">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title text-center">Why Learn With CodeLearn?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Learn by Doing</h3>
+                        <p>Practice with real coding exercises and projects that reinforce learning and build your portfolio.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Track Your Progress</h3>
+                        <p>Monitor your learning journey with detailed progress tracking and personalized recommendations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Support</h3>
+                        <p>Join a community of learners, get help from mentors, and collaborate on projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="courses-page" class="page-content">
+        <!-- Courses Hero -->
+        <section class="courses-hero">
+            <div class="container">
+                <h1>Our Coding Courses</h1>
+                <p>Choose from a variety of programming courses designed to take you from beginner to job-ready. All courses include interactive coding exercises and projects.</p>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="beginner">Beginner</button>
+                    <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+                    <button class="filter-btn" data-filter="advanced">Advanced</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section>
+            <div class="container">
+                <div class="courses-grid">
+                    <div class="course-card" data-level="beginner">
+                        <div class="course-image">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <div class="course-content">
+                            <span class="course-level beginner">Beginner</span>
+                            <h3>HTML & CSS Fundamentals</h3>
+                            <p>Learn to build beautiful, responsive websites with HTML and CSS. Perfect for absolute beginners.</p>
+                            <div class="course-stats">
+                                <span><i class="far fa-clock"></i> 15 Hours</span>
+                                <span><i class="far fa-list-alt"></i> 45 Lessons</span>
+                                <span><i class="fas fa-user-graduate"></i> 2.5k Students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card" data-level="intermediate">
+                        <div class="course-image">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <div class="course-content">
+                            <span class="course-level intermediate">Intermediate</span>
+                            <h3>JavaScript Mastery</h3>
+                            <p>Master JavaScript with modern ES6+ features, DOM manipulation, and asynchronous programming.</p>
+                            <div class="course-stats">
+                                <span><i class="far fa-clock"></i> 25 Hours</span>
+                                <span><i class="far fa-list-alt"></i> 68 Lessons</span>
+                                <span><i class="fas fa-user-graduate"></i> 3.2k Students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card" data-level="advanced">
+                        <div class="course-image">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <div class="course-content">
+                            <span class="course-level">Advanced</span>
+                            <h3>React & Redux</h3>
+                            <p>Build modern web applications with React, Redux, and React Router. Includes real-world projects.</p>
+                            <div class="course-stats">
+                                <span><i class="far fa-clock"></i> 30 Hours</span>
+                                <span><i class="far fa-list-alt"></i> 80 Lessons</span>
+                                <span><i class="fas fa-user-graduate"></i> 1.8k Students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card" data-level="beginner">
+                        <div class="course-image">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="course-content">
+                            <span class="course-level beginner">Beginner</span>
+                            <h3>Python for Beginners</h3>
+                            <p>Learn Python programming from scratch. Focus on fundamentals, data structures, and simple projects.</p>
+                            <div class="course-stats">
+                                <span><i class="far fa-clock"></i> 20 Hours</span>
+                                <span><i class="far fa-list-alt"></i> 55 Lessons</span>
+                                <span><i class="fas fa-user-graduate"></i> 4.1k Students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card" data-level="intermediate">
+                        <div class="course-image">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="course-content">
+                            <span class="course-level intermediate">Intermediate</span>
+                            <h3>SQL & Database Design</h3>
+                            <p>Master SQL queries, database design, and optimization techniques for backend development.</p>
+                            <div class="course-stats">
+                                <span><i class="far fa-clock"></i> 18 Hours</span>
+                                <span><i class="far fa-list-alt"></i> 50 Lessons</span>
+                                <span><i class="fas fa-user-graduate"></i> 1.5k Students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card" data-level="advanced">
+                        <div class="course-image">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="course-content">
+                            <span class="course-level">Advanced</span>
+                            <h3>Node.js Backend Development</h3>
+                            <p>Build scalable backend systems with Node.js, Express, MongoDB, and authentication techniques.</p>
+                            <div class="course-stats">
+                                <span><i class="far fa-clock"></i> 35 Hours</span>
+                                <span><i class="far fa-list-alt"></i> 90 Lessons</span>
+                                <span><i class="fas fa-user-graduate"></i> 1.2k Students</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Practice Page -->
+    <div id="practice-page" class="page-content">
+        <!-- Practice Hero -->
+        <section class="practice-hero">
+            <div class="container">
+                <h1>Coding Challenges</h1>
+                <p>Sharpen your skills with interactive coding challenges. Solve problems, write code, and get instant feedback.</p>
+                <a href="#" class="btn">View All Challenges</a>
+            </div>
+        </section>
+
+        <!-- Challenges Section -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Practice Problems</h2>
+                <div class="challenges-container">
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <h3>FizzBuzz</h3>
+                            <span class="challenge-difficulty difficulty-easy">Easy</span>
+                        </div>
+                        <div class="challenge-content">
+                            <p>Write a program that prints the numbers from 1 to 100. But for multiples of three print "Fizz" instead of the number and for the multiples of five print "Buzz".</p>
+                            <div class="challenge-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Logic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <h3>Palindrome Checker</h3>
+                            <span class="challenge-difficulty difficulty-easy">Easy</span>
+                        </div>
+                        <div class="challenge-content">
+                            <p>Write a function that checks if a given string is a palindrome (reads the same forwards and backwards).</p>
+                            <div class="challenge-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Strings</span>
+                                <span class="tag">Algorithms</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <h3>Array Sorting</h3>
+                            <span class="challenge-difficulty difficulty-medium">Medium</span>
+                        </div>
+                        <div class="challenge-content">
+                            <p>Implement a sorting algorithm (like bubble sort or quick sort) without using built-in sort functions.</p>
+                            <div class="challenge-tags">
+                                <span class="tag">Algorithms</span>
+                                <span class="tag">Arrays</span>
+                                <span class="tag">Complexity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Editor -->
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <h3>Online Code Editor</h3>
+                        <div>
+                            <select id="languageSelect">
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="html">HTML/CSS</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="editor-content">
+                        <textarea class="code-input" id="codeInput" placeholder="Write your code here...">// JavaScript example
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+console.log(greet("Coder"));</textarea>
+                        <div class="editor-actions">
+                            <button class="btn" id="runCodeBtn">Run Code</button>
+                            <button class="btn btn-outline" id="resetCodeBtn">Reset</button>
+                        </div>
+                        <div id="output" style="margin-top: 20px; padding: 15px; background-color: #2d2d2d; color: white; border-radius: 5px; font-family: 'Courier New', monospace; min-height: 100px;">
+                            <strong>Output:</strong><br>
+                            <div id="outputText">Click "Run Code" to see the output here.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-code"></i>
+                        CodeLearn
+                    </div>
+                    <p>Learn to code with interactive tutorials, coding challenges, and real-world projects. Start your programming journey today.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="courses">Courses</a></li>
+                        <li><a href="#" data-page="practice">Practice</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Popular Courses</h3>
+                    <ul>
+                        <li><a href="#">JavaScript Mastery</a></li>
+                        <li><a href="#">Python for Beginners</a></li>
+                        <li><a href="#">React & Redux</a></li>
+                        <li><a href="#">HTML & CSS Fundamentals</a></li>
+                        <li><a href="#">Node.js Backend</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> hello@codelearn.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Code Street, Tech City</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 CodeLearn. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation between pages
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const navLinks = document.querySelectorAll('.nav-links a, .footer-links a[data-page], .btn[data-page]');
+            const pages = document.querySelectorAll('.page-content');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navLinks');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const courseCards = document.querySelectorAll('.course-card');
+            const runCodeBtn = document.getElementById('runCodeBtn');
+            const resetCodeBtn = document.getElementById('resetCodeBtn');
+            const codeInput = document.getElementById('codeInput');
+            const outputText = document.getElementById('outputText');
+            const languageSelect = document.getElementById('languageSelect');
+
+            // Navigation function
+            function navigateToPage(pageId) {
+                // Update page visibility
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                    }
+                });
+
+                // Update nav links active state
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId.replace('-page', '')) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+
+            // Set up navigation event listeners
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        navigateToPage(`${pageId}-page`);
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+
+            // Course filtering
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active filter button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    // Filter courses
+                    courseCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-level') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Code execution for the practice page
+            runCodeBtn.addEventListener('click', function() {
+                const code = codeInput.value;
+                const language = languageSelect.value;
+
+                // Simple code execution simulation
+                let output = '';
+
+                if (language === 'javascript') {
+                    try {
+                        // Capture console.log output
+                        const originalLog = console.log;
+                        let logs = [];
+                        console.log = function(...args) {
+                            logs.push(args.join(' '));
+                        };
+
+                        // Execute the code
+                        eval(code);
+
+                        // Restore original console.log
+                        console.log = originalLog;
+
+                        output = logs.length > 0 ? logs.join('\n') : 'Code executed successfully (no output).';
+                    } catch (error) {
+                        output = `Error: ${error.message}`;
+                    }
+                } else if (language === 'python') {
+                    output = "Python execution is simulated here. In a real app, this would connect to a Python backend.";
+
+                    // Check for common Python patterns
+                    if (code.includes('print(')) {
+                        const prints = code.match(/print\(([^)]+)\)/g);
+                        if (prints) {
+                            output = prints.map(p => p.replace('print(', '').replace(')', '')).join('\n');
+                        }
+                    }
+                } else {
+                    output = "Code executed successfully (HTML/CSS would render in a preview pane).";
+                }
+
+                outputText.textContent = output;
+            });
+
+            // Reset code button
+            resetCodeBtn.addEventListener('click', function() {
+                if (languageSelect.value === 'javascript') {
+                    codeInput.value = `// JavaScript example\nfunction greet(name) {\n    return "Hello, " + name + "!";\n}\n\nconsole.log(greet("Coder"));`;
+                } else if (languageSelect.value === 'python') {
+                    codeInput.value = `# Python example\ndef greet(name):\n    return "Hello, " + name + "!"\n\nprint(greet("Coder"))`;
+                } else {
+                    codeInput.value = `<!-- HTML/CSS example -->\n<!DOCTYPE html>\n<html>\n<head>\n    <title>Example</title>\n    <style>\n        body { font-family: Arial; }\n        .header { color: blue; }\n    </style>\n</head>\n<body>\n    <h1 class="header">Hello, World!</h1>\n</body>\n</html>`;
+                }
+
+                outputText.textContent = 'Click "Run Code" to see the output here.';
+            });
+
+            // Update code example when language changes
+            languageSelect.addEventListener('change', function() {
+                resetCodeBtn.click();
+            });
+
+            // Initialize with home page active
+            navigateToPage('home-page');
+        });
+    </script>
+</body>
+</html>
